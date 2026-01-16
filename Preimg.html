@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project preview</title>
+    <style>
+        .project-preview {
+  background: linear-gradient(135deg, #6b73ff, #7f53ac);
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.preview-card {
+  background: #fff;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.preview-card h2 {
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.drop-zone:hover {
+  border-color: #6b73ff;
+  background: #f6f7ff;
+}
+
+.folder-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.drop-zone span {
+  display: block;
+  color: #777;
+  margin-top: 5px;
+}
+
+.file-info {
+  background: #f9f9f9;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.project-demo {
+  padding: 40px 0;
+}
+
+.demo-title {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.demo-wrapper {
+  background: linear-gradient(15deg, #6b73ff, #7f53ac);
+  padding: 30px;
+  margin-top: -8%;
+}
+
+.demo-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Header */
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.demo-header span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.clear-btn {
+  background: #f44336;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.clear-btn:hover {
+  background: #d32f2f;
+}
+
+/* Preview Box */
+.demo-preview {
+  height: 420px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+
+    </style>
+</head>
+<body>
+    <section class="project-preview">
+        <div class="preview-card">
+          <h2>🎨 Project Preview</h2>
+          <p class="subtitle">Preview HTML projects from ZIP files</p>
+      
+          <label class="drop-zone">
+            <input type="file" accept=".zip" hidden />
+            <div class="folder-icon">📁</div>
+            <strong>Drop ZIP file here</strong>
+            <span>or click to browse</span>
+          </label>
+      
+          <div class="file-info">
+            <p><strong>File found:</strong> —</p>
+            <p><strong>Type:</strong> —</p>
+          </div>
+        </div>
+    </section>
+    <section class="project-demo">
+        
+        <div class="demo-wrapper">
+            <div class="demo-card">
+        
+              <div class="demo-header">
+                <span>Preview</span>
+                <button class="clear-btn">Clear</button>
+              </div>
+        
+               <div class="demo-preview"> 
+                <!-- iframe / preview content will go here -->
+              </div>
+        
+            </div>
+        </div>
+      </section>
+      
+
+      <script>
+        
+const input = document.querySelector('.drop-zone input');
+const info = document.querySelector('.file-info');
+
+input.addEventListener('change', () => {
+  if (input.files.length > 0) {
+    info.innerHTML = `
+      <p><strong>File found:</strong> ${input.files[0].name}</p>
+      <p><strong>Type:</strong> ZIP Archive</p>
+    `;
+  }
+});
+
+
+      </script>
+      
+</body>
+</html>

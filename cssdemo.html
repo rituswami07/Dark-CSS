@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Code</title>
+
+<style>
+/* iframe container styling */
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #0f1117;
+    color: #e6e6e6;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+}
+
+/* code block */
+pre {
+    margin: 0;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* scrollbar (DarkCSS-like) */
+pre::-webkit-scrollbar {
+    height: 6px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #2a2d3a;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<pre>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    display: grid;
+    height: 100%;
+    background: #f0f2f5;
+    place-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.wrapper {
+    background: #fff;
+    width: 500px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.wrapper h1 {
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    font-size: 16px;
+    padding: 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #4a90e2;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control label {
+    font-size: 14px;
+    color: #666;
+}
+
+.control select,
+.control input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 0 10px;
+    outline: none;
+    cursor: pointer;
+    background: #fff;
+}
+
+button {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    outline: none;
+    background: #4a90e2;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #357abd;
+}
+
+#barcode-box {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#barcode {
+    max-width: 100%;
+    height: auto;
+}
+</pre>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    body {
+  margin: 0;
+  background: #1e1e1e;
+  font-family: Consolas, monospace;
+}
+
+.code-box {
+  padding: 20px;
+  color: #d4d4d4;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Line numbers */
+.ln {
+  display: inline-block;
+  width: 40px;
+  color: #6a9955;
+  user-select: none;
+}
+
+/* Syntax colors */
+.fn { color: #dcdcaa; }
+.kw { color: #569cd6; }
+.str { color: #ce9178; }
+
+</style>
+</head>
+
+<body>
+
+
+
+
+<pre class="code-box"><code>
+<span class="ln">1</span> <span class="kw">function</span> generateBarcode() {
+<span class="ln">2</span>   <span class="kw">const</span> url = document.getElementById(<span class="str">&quot;urlInput&quot;</span>).value.trim();
+<span class="ln">3</span>   <span class="kw">const</span> format = document.getElementById(<span class="str">&quot;barcodeFormat&quot;</span>).value;
+<span class="ln">4</span>   <span class="kw">const</span> lineColor = document.getElementById(<span class="str">&quot;lineColor&quot;</span>).value;
+<span class="ln">5</span>   <span class="kw">const</span> background = document.getElementById(<span class="str">&quot;bgColor&quot;</span>).value;
+<span class="ln">6</span>   <span class="kw">const</span> displayValue =
+<span class="ln">7</span>     document.getElementById(<span class="str">&quot;displayValue&quot;</span>).value === <span class="str">&quot;true&quot;</span>;
+<span class="ln">8</span>
+<span class="ln">9</span>   <span class="kw">if</span> (url) {
+<span class="ln">10</span>     <span class="kw">try</span> {
+<span class="ln">11</span>       JsBarcode(<span class="str">&quot;#barcode&quot;</span>, url, {
+<span class="ln">12</span>         format: format,
+<span class="ln">13</span>         lineColor: lineColor,
+<span class="ln">14</span>         background: background,
+<span class="ln">15</span>         displayValue: displayValue,
+<span class="ln">16</span>         margin: 10,
+<span class="ln">17</span>       });
+<span class="ln">18</span>       document.getElementById(<span class="str">&quot;barcode-box&quot;</span>).style.display = <span class="str">&quot;block&quot;</span>;
+<span class="ln">19</span>     } <span class="kw">catch</span> (e) {
+<span class="ln">20</span>       document.getElementById(<span class="str">&quot;barcode-box&quot;</span>).style.display = <span class="str">&quot;none&quot;</span>;
+<span class="ln">21</span>       <span class="kw">let</span> msg = <span class="str">&quot;Invalid input for &quot;</span> + format + <span class="str">&quot; format.&quot;</span>;
+<span class="ln">22</span>
+<span class="ln">23</span>       <span class="kw">if</span> (format === <span class="str">&quot;EAN13&quot;</span>) {
+<span class="ln">24</span>         msg += <span class="str">&quot;\n\nEAN-13 requires exactly 12 or 13 numeric digits.&quot;</span>;
+<span class="ln">25</span>       } <span class="kw">else if</span> (format === <span class="str">&quot;UPC&quot;</span>) {
+<span class="ln">26</span>         msg += <span class="str">&quot;\n\nUPC requires exactly 11 or 12 numeric digits.&quot;</span>;
+<span class="ln">27</span>       } <span class="kw">else if</span> (format === <span class="str">&quot;CODE39&quot;</span>) {
+<span class="ln">28</span>         msg +=
+<span class="ln">29</span>           <span class="str">&quot;\n\nCode 39 supports uppercase letters, numbers, and symbols (- . $ / + % space).&quot;</span>;
+<span class="ln">30</span>       }
+<span class="ln">31</span>
+<span class="ln">32</span>       alert(msg);
+<span class="ln">33</span>     }
+<span class="ln">34</span>   }
+<span class="ln">35</span> }
+</code></pre>
+
+</body>
+</html>

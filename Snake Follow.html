@@ -1,0 +1,190 @@
+..
+.
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Snake Follower</title>
+    <style>
+
+.
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: linear-gradient(to bottom, #1a2a3a, #0d1b2a);
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.snake-segment {
+    position: absolute;
+    border-radius: 50%;
+    background: #4cd137;
+    /* green color */
+    box-shadow: 0 0 20px rgba(76, 209, 55, 0.5);
+}
+.head {
+    width: 60px;
+    height: 40px;
+    border-radius: 50% 50% 40% 40%;
+    background: #4cd137;
+    z-index: 10;
+    box-shadow: 0 0 25px rgba(76, 209, 55, 0.7);
+}
+.eye {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    top: 10px;
+    z-index: 11;
+}
+.eye.left {
+    left: 12px;
+}
+.eye.right {
+    right: 12px;
+}
+.pupil {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+    top: 2.5px;
+    left: 2.5px;
+}
+.title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f1faee;
+    text-align: center;
+    font-size: 36px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    z-index: 20;
+}
+.instructions {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f1faee;
+    text-align: center;
+    font-size: 18px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    z-index: 20;
+}
+
+        </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">Snake Follows Cursor</h1>
+
+        <div class="snake" id="snake"></div>
+
+        <div class="instructions">Move your mouse — the snake follows!</div>
+    </div>
+
+    <script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const snake = document.getElementById("snake");
+  const segmentCount = 25; // more segments = smoother snake
+  const segments = [];
+
+  // Create segments
+  for (let i = 0; i < segmentCount; i++) {
+    const segment = document.createElement("div");
+    segment.classList.add("snake-segment");
+    if (i === 0) {
+      segment.classList.add("head");
+
+      const leftEye = document.createElement("div");
+      leftEye.classList.add("eye", "left");
+      const leftPupil = document.createElement("div");
+      leftPupil.classList.add("pupil");
+      leftEye.appendChild(leftPupil);
+      segment.appendChild(leftEye);
+
+      const rightEye = document.createElement("div");
+      rightEye.classList.add("eye", "right");
+      const rightPupil = document.createElement("div");
+      rightPupil.classList.add("pupil");
+      rightEye.appendChild(rightPupil);
+      segment.appendChild(rightEye);
+    }
+    snake.appendChild(segment);
+    segments.push({
+      element: segment,
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+    });
+  }
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateSnake() {
+    const head = segments[0];
+
+    // Move head directly to cursor
+    head.x += (mouseX - head.x) * 0.2;
+    head.y += (mouseY - head.y) * 0.2;
+    head.element.style.left = head.x - 30 + "px";
+    head.element.style.top = head.y - 20 + "px";
+
+    // Move each body part smoothly to the previous part
+    for (let i = 1; i < segments.length; i++) {
+      const prev = segments[i - 1];
+      const curr = segments[i];
+
+      const dx = prev.x - curr.x;
+      const dy = prev.y - curr.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx);
+      const segmentLength = 15; // tighter body, no visible gaps
+
+      curr.x = prev.x - Math.cos(angle) * segmentLength;
+      curr.y = prev.y - Math.sin(angle) * segmentLength;
+
+      const size = 40 - i * 1.2;
+      curr.element.style.width = `${Math.max(size, 10)}px`;
+      curr.element.style.height = `${Math.max(size, 10)}px`;
+      curr.element.style.left = curr.x - size / 2 + "px";
+      curr.element.style.top = curr.y - size / 2 + "px";
+    }
+
+    requestAnimationFrame(animateSnake);
+  }
+
+  animateSnake();
+});
+
+    </script>
+</body>
+
+</html>
+
+.

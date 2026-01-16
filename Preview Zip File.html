@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Zip File</title>
+    <link rel="shortcut icon" href="360_F_601174992_gSkluuxDtHwnkqs8EGK6zUnWN1rUNQ2d.jpg" type="image/x icon">
+    <link rel="stylesheet" href="Creat.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+      <a href="Home - Dark CSS.html">Dark CSS</a>
+    </div>
+  
+    <nav>
+      <ul class="nav-links">
+        <li><a href="Home - Dark CSS.html">Home</a></li>
+  
+        <li class="dropdown">
+          <a href="Blog - Dark CSS.html">Blog ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">CSS</a></li>
+            <li><a href="#">JavaScript</a></li>
+          </ul>
+        </li>
+  
+        <li><a href="JavaScript - Dark CSS.html">JavaScript</a></li>
+  
+        <li class="dropdown">
+          <a href="HTML & CSS.html">HTML & CSS ▾</a>
+          <ul class="dropdown-menu">
+              <li><a href="#">CSS Projects</a></li>
+              <li><a href="#">CSS Animations</a></li>
+              <li><a href="#">CSS Buttons</a></li>
+              <li><a href="#">CSS Loaders</a></li>
+          </ul>
+        </li>
+  
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact us.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+        
+    <div class="page-wrap">
+
+        <!-- LEFT CONTENT -->
+        <div class="content">
+      
+          <!-- META -->
+          <div class="post-meta">
+            <span>👤 Dark CSS</span>
+            <span>📅 December 28, 2025</span>
+          </div>
+      
+          <!-- SHARE BUTTONS -->
+          <div class="share-buttons">
+            <a class="fb">Facebook</a>
+            <a class="tw">Twitter</a>
+            <a class="wa">WhatsApp</a>
+        </div>
+        
+        <!-- PROJECT DEMO -->
+        <h3 class="section-title">PROJECT DEMO</h3>
+        
+        <!-- DEMO AREA -->
+        <!-- <div class="demo-wrapper"> -->
+               <iframe
+                   src="Preimg.html"
+                   width="690px"
+                   height="500px"
+                   >
+               </iframe>
+               <section class="post-content">
+
+                <!-- INTRODUCTION -->
+                <h2 class="section-title">INTRODUCTION</h2>
+              
+                <p class="section-text">
+                    This project is basically a simple tool I made to preview any HTML project directly from a ZIP file without extracting it. I wanted something quick and clean where I could just drop a ZIP and instantly see the website running. It helps a lot when testing small front-end projects or checking someone’s code before opening it properly. Everything opens inside an iframe, and all files load automatically with correct paths. It’s just a neat way to save time and avoid the usual hassle of manual unzipping.
+                </p>
+              
+                <p class="section-note">
+                  Scrolldown to download zip file of this project 👇
+                </p>
+              
+                <!-- HTML CODE -->
+                <h2 class="section-title">HTML CODE</h2>
+              
+                <p class="section-text">
+                    Inside the body tag, we used a main container that splits the layout into a sidebar and a preview panel. The sidebar holds the upload section with a drag-and-drop zone, file input, status messages, and file info display. The preview panel contains a header with a clear button and an iframe where the selected project is shown. Structural elements like divs organize everything neatly into sections. Interactive elements like buttons, icons, and text containers help manage uploading, clearing, and viewing the ZIP preview.
+                </p>
+                
+                
+                
+                <div class="iframe-wrapper">
+                  <iframe src="htmlcode.html"></iframe>
+                </div>
+              </section>
+                
+               <section class="post-content"> 
+
+              <h2 class="section-title">CSS CODE</h2>
+              
+              <p class="section-text">
+                We used a full reset to remove default browser spacing and make everything consistent. The layout uses a grid system for the container and flexbox for centering, aligning, and structuring elements cleanly. There are styled components like the sidebar, preview panel, upload zone, and buttons, each with shadows, gradients, or hover effects. We added responsive rules so the layout adjusts on smaller screens. Extra styling handles states like drag-over, status messages, and iframe presentation to keep everything polished.
+              </p>
+
+              <div class="iframe-wrapper">
+                <iframe src="cssdemo.html"></iframe>
+              </div>
+            </section>
+
+            <section class="post-content"> 
+
+              <h2 class="section-title">JAVASRCRIPT CODE</h2>
+              
+              <p class="section-text">
+                The JavaScript handles selecting and processing the ZIP file using JSZip, then extracting all files inside it. It finds the main HTML file, rewrites resource paths, and creates blob URLs so everything loads properly in the iframe. It updates the UI with status messages, file details, and clears everything when needed. Event listeners manage drag-and-drop, file input changes, and the clear button. It also handles cleanup by revoking blob URLs to avoid memory leaks.
+              </p>
+
+              <div class="iframe-wrapper">
+                <iframe src="jsdemo.html"></iframe>
+              </div>
+            </section>
+
+            </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar">
+      
+            <div class="recent-head">
+                <span>RECENT</span>
+                <div class="line"></div>
+              </div>
+      
+          <div class="recent-post">
+            <img src="Barcode-Generator-768x432.png">
+            <div>
+              <p>Create Barcode Generator using Html...</p>
+              <span>December 28, 2025</span>
+            </div>
+          </div>
+      
+          <div class="recent-post">
+            <img src="File-Preview-768x432.png">
+            <div>
+              <p>Preview Zip File using Html CSS...</p>
+              <span>November 27, 2025</span>
+            </div>
+          </div>
+      
+          <div class="recent-post">
+            <img src="Birthday-Flip-Card-768x432.png">
+            <div>
+              <p>Animated Birthday Card using Html CSS</p>
+              <span>November 22, 2025</span>
+            </div>
+          </div>
+
+
+          <div class="recent-post">
+            <img src="Screenshot-2025-11-16-095421-768x432.png">
+            <div>
+              <p>Create Barcode Generator using Html...</p>
+              <span>December 28, 2025</span>
+            </div>
+          </div>
+      
+          <div class="recent-post">
+            <img src="Screenshot-2025-11-11-103201-768x432.png">
+            <div>
+              <p>Preview Zip File using Html CSS...</p>
+              <span>November 27, 2025</span>
+            </div>
+          </div>
+      
+          <div class="recent-post">
+            <img src="Birthday-Flip-Card-768x432.png">
+            <div>
+              <p>Animated Birthday Card using Html CSS</p>
+              <span>November 22, 2025</span>
+            </div>
+          </div>
+      
+
+
+          <div class="recent-head">
+            <span>RECENT</span>
+            <div class="line"></div>
+          </div>
+  
+      <div class="recent-post">
+        <img src="Barcode-Generator-768x432.png">
+        <div>
+          <p>Create Barcode Generator using Html...</p>
+          <span>December 28, 2025</span>
+        </div>
+      </div>
+  
+      <div class="recent-post">
+        <img src="File-Preview-768x432.png">
+        <div>
+          <p>Preview Zip File using Html CSS...</p>
+          <span>November 27, 2025</span>
+        </div>
+      </div>
+  
+      <div class="recent-post">
+        <img src="Birthday-Flip-Card-768x432.png">
+        <div>
+          <p>Animated Birthday Card using Html CSS</p>
+          <span>November 22, 2025</span>
+        </div>
+      </div>
+
+
+      <div class="recent-post">
+        <img src="Screenshot-2025-11-16-095421-768x432.png">
+        <div>
+          <p>Create Barcode Generator using Html...</p>
+          <span>December 28, 2025</span>
+        </div>
+      </div>
+  
+      <div class="recent-post">
+        <img src="Screenshot-2025-11-11-103201-768x432.png">
+        <div>
+          <p>Preview Zip File using Html CSS...</p>
+          <span>November 27, 2025</span>
+        </div>
+      </div>
+  
+      <div class="recent-post">
+        <img src="Birthday-Flip-Card-768x432.png">
+        <div>
+          <p>Animated Birthday Card using Html CSS</p>
+          <span>November 22, 2025</span>
+        </div>
+      </div>
+
+
+      <div class="recent-head">
+        <span>RECENT</span>
+        <div class="line"></div>
+      </div>
+
+  <div class="recent-post">
+    <img src="Barcode-Generator-768x432.png">
+    <div>
+      <p>Create Barcode Generator using Html...</p>
+      <span>December 28, 2025</span>
+    </div>
+  </div>
+
+  <div class="recent-post">
+    <img src="File-Preview-768x432.png">
+    <div>
+      <p>Preview Zip File using Html CSS...</p>
+      <span>November 27, 2025</span>
+    </div>
+  </div>
+
+  <div class="recent-post">
+    <img src="Birthday-Flip-Card-768x432.png">
+    <div>
+      <p>Animated Birthday Card using Html CSS</p>
+      <span>November 22, 2025</span>
+    </div>
+  </div>
+
+
+  <div class="recent-post">
+    <img src="Screenshot-2025-11-16-095421-768x432.png">
+    <div>
+      <p>Create Barcode Generator using Html...</p>
+      <span>December 28, 2025</span>
+    </div>
+  </div>
+
+  <div class="recent-post">
+    <img src="Screenshot-2025-11-11-103201-768x432.png">
+    <div>
+      <p>Preview Zip File using Html CSS...</p>
+      <span>November 27, 2025</span>
+    </div>
+  </div>
+
+  <div class="recent-post">
+    <img src="Birthday-Flip-Card-768x432.png">
+    <div>
+      <p>Animated Birthday Card using Html CSS</p>
+      <span>November 22, 2025</span>
+    </div>
+  </div>
+
+
+
+  <div class="recent-head">
+    <span>RECENT</span>
+    <div class="line"></div>
+  </div>
+
+<div class="recent-post">
+<img src="Barcode-Generator-768x432.png">
+<div>
+  <p>Create Barcode Generator using Html...</p>
+  <span>December 28, 2025</span>
+</div>
+</div>
+
+<div class="recent-post">
+<img src="File-Preview-768x432.png">
+<div>
+  <p>Preview Zip File using Html CSS...</p>
+  <span>November 27, 2025</span>
+</div>
+</div>
+
+<div class="recent-post">
+<img src="Birthday-Flip-Card-768x432.png">
+<div>
+  <p>Animated Birthday Card using Html CSS</p>
+  <span>November 22, 2025</span>
+</div>
+</div>
+
+
+<div class="recent-post">
+<img src="Screenshot-2025-11-16-095421-768x432.png">
+<div>
+  <p>Create Barcode Generator using Html...</p>
+  <span>December 28, 2025</span>
+</div>
+</div>
+
+<div class="recent-post">
+<img src="Screenshot-2025-11-11-103201-768x432.png">
+<div>
+  <p>Preview Zip File using Html CSS...</p>
+  <span>November 27, 2025</span>
+</div>
+</div>
+
+<div class="recent-post">
+<img src="Birthday-Flip-Card-768x432.png">
+<div>
+  <p>Animated Birthday Card using Html CSS</p>
+  <span>November 22, 2025</span>
+</div>
+</div>
+  
+        </aside>
+      
+      </div>
+
+      <div class="download-section">
+        <h3>DOWNLOAD SOURCE CODE:</h3>
+      
+        <a href="Bar-Code-Generator.zip" class="download-box" download>
+          <div class="download-title">Download “Bar-Code-Generator.zip”</div>
+          <div class="download-info">
+            Bar-Code-Generator.zip – Downloaded 23 times – 2.50 KB
+          </div>
+        </a>
+      </div>
+
+      <div class="student-banner">
+        <div class="student-text">
+            <h2>Free for students</h2>
+            <p>Start with lecture notes, finish ready for tests</p>
+        </div>
+      
+        <div class="student-arrow">
+            <span>&#8250;</span>
+        </div>
+        </div>
+
+
+  <hr class="footer-divider">
+  
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+        <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+  
+        <p class="footer-copy">
+            Copyright © 2026 Dark CSS | All Rights Reserved
+        </p>
+  
+        <div class="footer-social">
+            <a href="#" class="social facebook">f</a>
+            <a href="#" class="social youtube">▶</a>
+            <a href="#" class="social instagram">◉</a>
+        </div>
+    </div>
+  </footer>
+      
+
+</body>
+</html>

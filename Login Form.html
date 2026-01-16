@@ -1,0 +1,251 @@
+.
+.
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repel + 3D Tilt Button Form</title>
+  <style>
+      
+      
+      .
+.
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: "Stack Sans Text", sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.container {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  width: 400px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+form {
+  width: 100%;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form h2 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+input {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 15px 0 5px 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #fff;
+}
+
+input.error {
+  border-color: rgb(255, 213, 0) !important;
+}
+
+.error-msg {
+  font-size: 14px;
+  color: rgb(255, 213, 0);
+  margin-bottom: 10px;
+  display: none;
+  text-align: left;
+}
+
+input:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-container {
+  width: 100%;
+  height: 70px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  position: absolute;
+  border: none;
+  background: #667eea;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -5px 5px rgba(0, 0, 0, 0.1);
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <form id="loginForm">
+      <h2>Login</h2>
+
+      <input type="email" id="email" placeholder="Email Address">
+      <span id="emailError" class="error-msg">Please enter your email.</span>
+
+      <input type="password" id="password" placeholder="Password">
+      <span id="passwordError" class="error-msg">Please enter your password.</span>
+
+      <div class="btn-container" id="btnContainer">
+        <button id="tilt">Login</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+      .
+.
+const el = document.getElementById("tilt");
+const btnContainer = document.getElementById("btnContainer");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
+
+let btnX = btnContainer.clientWidth / 2;
+let btnY = btnContainer.clientHeight / 2;
+const height = el.clientHeight;
+const width = el.clientWidth;
+
+function updateButtonPosition() {
+  el.style.left = `${btnX - el.offsetWidth / 2}px`;
+  el.style.top = `${btnY - el.offsetHeight / 2}px`;
+}
+updateButtonPosition();
+
+// Function to toggle errors based on repel/tilt activation
+function showErrors() {
+  const emailEmpty = !email.value.trim();
+  const passEmpty = !password.value.trim();
+
+  if (emailEmpty) {
+    emailError.style.display = "block";
+    email.classList.add("error");
+  } else {
+    emailError.style.display = "none";
+    email.classList.remove("error");
+  }
+
+  if (passEmpty) {
+    passwordError.style.display = "block";
+    password.classList.add("error");
+  } else {
+    passwordError.style.display = "none";
+    password.classList.remove("error");
+  }
+}
+
+function hideErrors() {
+  emailError.style.display = "none";
+  passwordError.style.display = "none";
+  email.classList.remove("error");
+  password.classList.remove("error");
+}
+
+btnContainer.addEventListener("mousemove", (e) => {
+  const rect = btnContainer.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  const dx = mouseX - btnX;
+  const dy = mouseY - btnY;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  const filled = email.value.trim() && password.value.trim();
+
+  // Only show messages + borders when empty
+  if (!filled) showErrors();
+  else hideErrors();
+
+  // REPEL MODE
+  if (!filled && distance < 80) {
+    const angle = Math.atan2(dy, dx);
+    btnX += Math.cos(angle) * -40;
+    btnY += Math.sin(angle) * -40;
+
+    const halfW = el.offsetWidth / 2;
+    const halfH = el.offsetHeight / 2;
+
+    btnX = Math.max(halfW, Math.min(btnContainer.clientWidth - halfW, btnX));
+    btnY = Math.max(halfH, Math.min(btnContainer.clientHeight - halfH, btnY));
+
+    updateButtonPosition();
+  }
+
+  // TILT MODE: distance 20-60
+  if (!filled && distance < 60 && distance > 20) {
+    const yRotation = 60 * (dx / width);
+    const xRotation = -60 * (dy / height);
+
+    el.style.transform = `perspective(500px) rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
+  } else {
+    el.style.transform = "perspective(500px) rotateX(0) rotateY(0)";
+  }
+});
+
+btnContainer.addEventListener("mouseleave", () => {
+  el.style.transform = "perspective(500px) rotateX(0) rotateY(0)";
+  hideErrors();
+  resetButtonPosition();
+});
+
+function resetButtonPosition() {
+  btnX = btnContainer.clientWidth / 2;
+  btnY = btnContainer.clientHeight / 2;
+  updateButtonPosition();
+}
+
+
+  </script>
+
+</body>
+
+</html>
